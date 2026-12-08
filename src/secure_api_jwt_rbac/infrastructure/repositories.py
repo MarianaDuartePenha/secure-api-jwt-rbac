@@ -9,9 +9,7 @@ from ..domain.models import Account, Product
 
 class InMemoryAccountRepository:
     def __init__(self, accounts: list[Account] | None = None) -> None:
-        self._items = {
-            account.email.strip().lower(): account for account in accounts or []
-        }
+        self._items = {account.email.strip().lower(): account for account in accounts or []}
 
     def find_by_email(self, email: str) -> Account | None:
         return self._items.get(email.strip().lower())

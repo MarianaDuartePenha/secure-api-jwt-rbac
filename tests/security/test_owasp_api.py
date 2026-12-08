@@ -57,9 +57,15 @@ def test_sem_token_e_401(client: TestClient) -> None:
 
 def test_alg_none_e_rejeitado(client: TestClient, settings: Settings) -> None:
     forged = jwt.encode(
-        {"sub": "bob@loja01.example", "scopes": ["admin"], "iss": settings.jwt_issuer,
-         "aud": settings.jwt_audience, "iat": int(NOW.timestamp()),
-         "exp": int((NOW + timedelta(minutes=5)).timestamp()), "jti": "x"},
+        {
+            "sub": "bob@loja01.example",
+            "scopes": ["admin"],
+            "iss": settings.jwt_issuer,
+            "aud": settings.jwt_audience,
+            "iat": int(NOW.timestamp()),
+            "exp": int((NOW + timedelta(minutes=5)).timestamp()),
+            "jti": "x",
+        },
         key="",
         algorithm="none",
     )
@@ -69,9 +75,15 @@ def test_alg_none_e_rejeitado(client: TestClient, settings: Settings) -> None:
 
 def test_token_expirado_e_401(client: TestClient, settings: Settings) -> None:
     expired = jwt.encode(
-        {"sub": "bob@loja01.example", "scopes": [], "iss": settings.jwt_issuer,
-         "aud": settings.jwt_audience, "iat": int((NOW - timedelta(hours=1)).timestamp()),
-         "exp": int((NOW - timedelta(minutes=30)).timestamp()), "jti": "x"},
+        {
+            "sub": "bob@loja01.example",
+            "scopes": [],
+            "iss": settings.jwt_issuer,
+            "aud": settings.jwt_audience,
+            "iat": int((NOW - timedelta(hours=1)).timestamp()),
+            "exp": int((NOW - timedelta(minutes=30)).timestamp()),
+            "jti": "x",
+        },
         key=settings.jwt_secret.get_secret_value(),
         algorithm="HS256",
     )
@@ -80,9 +92,15 @@ def test_token_expirado_e_401(client: TestClient, settings: Settings) -> None:
 
 def test_audiencia_errada_e_401(client: TestClient, settings: Settings) -> None:
     wrong_aud = jwt.encode(
-        {"sub": "bob@loja01.example", "scopes": [], "iss": settings.jwt_issuer,
-         "aud": "outra-api", "iat": int(NOW.timestamp()),
-         "exp": int((NOW + timedelta(minutes=5)).timestamp()), "jti": "x"},
+        {
+            "sub": "bob@loja01.example",
+            "scopes": [],
+            "iss": settings.jwt_issuer,
+            "aud": "outra-api",
+            "iat": int(NOW.timestamp()),
+            "exp": int((NOW + timedelta(minutes=5)).timestamp()),
+            "jti": "x",
+        },
         key=settings.jwt_secret.get_secret_value(),
         algorithm="HS256",
     )
@@ -91,9 +109,15 @@ def test_audiencia_errada_e_401(client: TestClient, settings: Settings) -> None:
 
 def test_emissor_errado_e_401(client: TestClient, settings: Settings) -> None:
     wrong_iss = jwt.encode(
-        {"sub": "bob@loja01.example", "scopes": [], "iss": "https://evil.example",
-         "aud": settings.jwt_audience, "iat": int(NOW.timestamp()),
-         "exp": int((NOW + timedelta(minutes=5)).timestamp()), "jti": "x"},
+        {
+            "sub": "bob@loja01.example",
+            "scopes": [],
+            "iss": "https://evil.example",
+            "aud": settings.jwt_audience,
+            "iat": int(NOW.timestamp()),
+            "exp": int((NOW + timedelta(minutes=5)).timestamp()),
+            "jti": "x",
+        },
         key=settings.jwt_secret.get_secret_value(),
         algorithm="HS256",
     )
@@ -182,9 +206,7 @@ def test_admin_acessa_admin(client: TestClient) -> None:
 )
 def test_ssrf_bloqueado(client: TestClient, url: str) -> None:
     token = login(client, "alice@loja01.example")
-    response = client.get(
-        "/v1/proxy", headers=auth(token), params={"url": url}
-    )
+    response = client.get("/v1/proxy", headers=auth(token), params={"url": url})
     assert response.status_code == 400
 
 

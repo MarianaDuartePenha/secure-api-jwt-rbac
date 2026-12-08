@@ -40,8 +40,10 @@ class Settings(BaseSettings):
         if self.environment == "production":
             if self.debug:
                 raise ValueError("debug não pode ser True em produção")
-            if self.jwt_secret.get_secret_value().lower().startswith(
-                ("change-me", "dev-only", "example")
+            if (
+                self.jwt_secret.get_secret_value()
+                .lower()
+                .startswith(("change-me", "dev-only", "example"))
             ):
                 raise ValueError("segredo de exemplo não pode ser usado em produção")
         return self

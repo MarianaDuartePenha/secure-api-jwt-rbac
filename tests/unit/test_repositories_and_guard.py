@@ -38,9 +38,7 @@ def test_sqlite_account_repository_is_injection_safe() -> None:
 
 
 def test_product_repository_ownership() -> None:
-    repo = InMemoryProductRepository(
-        [Product("p1", "a@loja01.example", "n", 100, 10)]
-    )
+    repo = InMemoryProductRepository([Product("p1", "a@loja01.example", "n", 100, 10)])
     assert repo.get_for_owner("p1", "a@loja01.example") is not None
     assert repo.get_for_owner("p1", "b@loja01.example") is None
     assert repo.get_for_owner("nope", "a@loja01.example") is None

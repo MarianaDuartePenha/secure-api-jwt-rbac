@@ -224,8 +224,10 @@ def create_app(
         client = request.client.host if request.client else "unknown"
         limiter.check(f"{client}:login")
         account = accounts.find_by_email(payload.email)
-        if account is None or not account.active or not verify_password(
-            payload.password, account.password_hash
+        if (
+            account is None
+            or not account.active
+            or not verify_password(payload.password, account.password_hash)
         ):
             raise UnauthorizedError("credenciais inválidas")
         token = create_access_token(account, settings, clock.now())

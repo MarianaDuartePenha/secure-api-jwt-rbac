@@ -103,9 +103,7 @@ def fetcher() -> FakeFetcher:
 
 
 @pytest.fixture
-def client(
-    settings: Settings, clock: FakeClock, fetcher: FakeFetcher
-) -> Iterator[TestClient]:
+def client(settings: Settings, clock: FakeClock, fetcher: FakeFetcher) -> Iterator[TestClient]:
     app = create_app(settings, build_accounts(), build_products(), clock, fetcher=fetcher)
     with TestClient(app, raise_server_exceptions=False) as test_client:
         yield test_client
